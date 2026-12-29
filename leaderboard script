@@ -1,0 +1,30 @@
+index.html
+<script>
+const pts={HT1:60,LT1:45,HT2:30,LT2:20,HT3:10,LT3:6,HT4:4,LT4:3,HT5:2,LT5:1,"-":0};
+const kits=["Mace","Crystal","ShieldAxe","UHC","Pots","E-Mace","DiamondSMP","NetheriteSMP","Sword","Cart","XCart"];
+const players=[
+{name:"fakeryuii",modes:{Sword:"HT1"}},
+{name:"ITZgmgmc",modes:{Sword:"LT1"}},
+{name:"CookieMyhome",modes:{Sword:"HT2"}},
+{name:"metzonekiller",modes:{Sword:"LT2"}},
+{name:"dreadskull",modes:{Sword:"HT3"}},
+{name:"manepear8913",modes:{Sword:"LT3"}},
+{name:"swornythegoat",modes:{Sword:"HT4"}},
+{name:"wet cat",skin:"MHF_Steve",modes:{Sword:"LT4"}},
+{name:"GlLchr1st",modes:{Sword:"HT5"}},
+{name:"wavymarker",modes:{Sword:"LT5"}}
+];
+players.forEach(p=>{
+ p.points=kits.reduce((s,k)=>s+(pts[p.modes[k]]||0),0);
+ p.tier=kits.map(k=>p.modes[k]||"-").sort((a,b)=>pts[b]-pts[a])[0];
+});
+players.sort((a,b)=>b.points-a.points);
+document.getElementById("app").innerHTML=players.map((p,i)=>`
+<div class="card">
+<img class="head" src="https://minotar.net/helm/${p.skin||p.name}/100.png">
+<h2>🇵🇭 ${p.name}</h2>
+<div class="tier">${p.tier}</div>
+<p>#${i+1} Overall • <span class="pts">${p.points} points</span></p>
+<div class="grid">${kits.map(k=>`<div class="box">${k}<br><b>${p.modes[k]||"-"}</b></div>`).join("")}</div>
+</div>`).join("");
+</script>
